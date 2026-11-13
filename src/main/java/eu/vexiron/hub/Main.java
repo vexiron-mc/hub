@@ -16,6 +16,6 @@ public class Main {
         Events.register(); // Join Event
         Boost.register(); // Boost Feature
 
-        hub.start("0.0.0.0", 25566);
+        hub.start("0.0.0.0", 25600);
     }
 }
