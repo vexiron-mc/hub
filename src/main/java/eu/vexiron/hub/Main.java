@@ -12,9 +12,9 @@ public class Main {
     void main() {
         MinecraftServer hub = MinecraftServer.init(new Auth.Velocity(System.getenv("VELO_SECRET")));
 
-        Init.init();
-        Events.register();
-        new Boost();
+        Init.init(); // World Setup
+        Events.register(); // Join Event
+        Boost.register(); // Boost Feature
 
         hub.start("0.0.0.0", 25566);
     }
