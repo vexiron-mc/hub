@@ -28,7 +28,7 @@ public class Init {
         // Creates the Hub Instance
         instance = MinecraftServer.getInstanceManager()
                 .createInstanceContainer(hubDimension);
-
+        
         // Flat Diamond_BlOCK world
         instance.setGenerator(unit -> unit.modifier().fillHeight(-1, 0, Block.DIAMOND_BLOCK));
 
