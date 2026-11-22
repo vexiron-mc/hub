@@ -1,7 +1,14 @@
 package eu.vexiron.hub.world;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.color.Color;
+import net.minestom.server.component.DataComponents;
+import net.minestom.server.coordinate.Pos;
+import net.minestom.server.entity.*;
+import net.minestom.server.entity.metadata.villager.VillagerMeta;
+import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.InstanceContainer;
 import net.minestom.server.instance.block.Block;
 import net.minestom.server.registry.RegistryKey;
@@ -40,6 +47,21 @@ public class Init {
             }
         }
         CompletableFuture.allOf(loads.toArray(CompletableFuture[]::new)).join();
+
+        // Villager Spawn
+        Pos spawnPosition = new Pos(-1.5D,0.5D,3.5D, 210f, 0f);
+        Entity villager = new Entity(EntityType.VILLAGER);
+        VillagerMeta meta = (VillagerMeta) villager.getEntityMeta();
+        villager.set(DataComponents.CUSTOM_NAME,
+                Component.text("Gerg", NamedTextColor.WHITE));
+        villager.setCustomNameVisible(true);
+        meta.setVillagerData(new VillagerMeta.VillagerData(
+                VillagerType.PLAINS,
+                VillagerProfession.LIBRARIAN,
+                VillagerMeta.Level.JOURNEYMAN
+        ));
+
+        villager.setInstance(instance, spawnPosition);
     }
 
     public static InstanceContainer getInstance() {
