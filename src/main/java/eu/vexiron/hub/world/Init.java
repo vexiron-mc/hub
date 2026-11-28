@@ -2,7 +2,6 @@ package eu.vexiron.hub.world;
 
 import net.hollowcube.polar.PolarLoader;
 import net.minestom.server.MinecraftServer;
-import net.minestom.server.entity.*;
 import net.minestom.server.instance.InstanceContainer;
 import net.minestom.server.instance.Weather;
 import net.minestom.server.registry.RegistryKey;
@@ -23,7 +22,7 @@ public class Init {
         // Fulbright
         RegistryKey<DimensionType> hubDimension = MinecraftServer.getDimensionTypeRegistry()
                 .register("hub", DimensionType.builder()
-                        .ambientLight(1.0F)
+                        .ambientLight(2.0F)
                         .build());
 
         // Creates the Hub Instance

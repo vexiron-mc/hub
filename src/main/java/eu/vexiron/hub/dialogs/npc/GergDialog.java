@@ -24,7 +24,7 @@ public class GergDialog {
                 Component.text("Hub"),
                 null,
                 180,
-                new DialogAction.SuggestCommand("/server hub")
+                new DialogAction.RunCommand("/server hub")
         );
 
         DialogActionButton joinElements3 = new DialogActionButton(
