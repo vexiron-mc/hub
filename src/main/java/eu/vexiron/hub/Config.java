@@ -1,6 +1,5 @@
 package eu.vexiron.hub;
 
-import ch.qos.logback.classic.Logger;
 import net.minestom.server.Auth;
 
 import java.io.IOException;
