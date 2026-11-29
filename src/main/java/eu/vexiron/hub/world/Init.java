@@ -3,11 +3,12 @@ package eu.vexiron.hub.world;
 import net.hollowcube.polar.PolarLoader;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.instance.InstanceContainer;
-import net.minestom.server.instance.Weather;
 import net.minestom.server.registry.RegistryKey;
 import net.minestom.server.world.DimensionType;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +20,7 @@ public class Init {
     public static InstanceContainer instance;
 
     public static void init() throws IOException {
-        // Fulbright
+        // Fullbright
         RegistryKey<DimensionType> hubDimension = MinecraftServer.getDimensionTypeRegistry()
                 .register("hub", DimensionType.builder()
                         .ambientLight(2.0F)
@@ -29,16 +30,18 @@ public class Init {
         instance = MinecraftServer.getInstanceManager()
                 .createInstanceContainer(hubDimension);
 
-        // Lobby Generator
-        Path mapPath = Path.of("worlds", "hub.polar").toAbsolutePath();
-
-        PolarLoader loader = new PolarLoader(mapPath);
-        loader.world().chunks();
-        loader.world().chunkAt(-1, 0);
+        // World gen via Polar
+        Path mapPath = Path.of("worlds", "hub.polar");
+        PolarLoader loader;
+        if (Files.exists(mapPath)) {
+            loader = new PolarLoader(mapPath);
+        } else {
+            try (InputStream in = Init.class.getResourceAsStream("/worlds/hub.polar")) {
+                if (in == null) throw new IllegalStateException("No world found (worlds/hub.polar)");
+                loader = new PolarLoader(in);
+            }
+        }
         instance.setChunkLoader(loader);
-
-        instance.setTime(6000); // Noon
-        instance.setWeather(Weather.CLEAR); // Clear
 
         // Chunk Preloading for faster Joining
         List<CompletableFuture<?>> loads = new ArrayList<>();

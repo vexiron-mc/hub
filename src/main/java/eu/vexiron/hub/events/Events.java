@@ -18,7 +18,7 @@ import javax.swing.*;
 
 public final class Events {
 
-    private static final Pos SPAWN = new Pos(0.5, 201, 0.5);
+    private static final Pos SPAWN = new Pos(0.5, 200.0, 0.5);
 
     public static void register() {
         // Join Event

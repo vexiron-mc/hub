@@ -15,14 +15,11 @@ public class Main {
     void main() throws IOException {
         MinecraftServer hub = MinecraftServer.init(Config.serverAuth());
 
-        Config.serverAuth();
-
         Init.init(); // World Setup
         Events.register(); // Join Event
         Boost.register(); // Boost Feature
         Commands.register(); // Commands
         Entitys.register(); // Entitys
-
 
         hub.start("0.0.0.0", 25566);
     }
